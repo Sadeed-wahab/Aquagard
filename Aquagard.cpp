@@ -9,7 +9,7 @@ void waterreadings() {
 	cout<<"\n***************************************"<<endl;
 	cout<<"      ***** Adding readings *****        "<<endl;
 	cout<<"***************************************\n"<<endl;
-	// validate readings limit (1-10)
+	// * validate readings limit (1-10) *
 	do { 
 		cout<<"Enter Readings Limit from (1 - 10): ";
 	    cin>>limit;
