@@ -1,0 +1,8 @@
+Date: 12/12/2006
+Number of  Readings: 5
+Reading 1: 34
+Reading 2: 56
+Reading 3: 70
+Reading 4: 87
+Reading 5: 89
+* ---------------- *
