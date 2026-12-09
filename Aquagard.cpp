@@ -101,6 +101,34 @@ void viewreadings() {
 	cout<<endl;
 	file.close();
 }
+void waterconsumption() {
+	cout<<"\n**************************************************"<<endl;
+	cout<<"     ***** Calculating Water Consumption *****      "<<endl;
+	cout<<"**************************************************\n"<<endl;
+	double reading, sum = 0, firstreading, lastreading, consumption, average;
+	int count = 1;
+	ifstream file("D:\\Aquagard Project\\Only Readings.txt");
+	if (!file || !(file>>reading)) {
+		cout<<"\n* No Readings Available For Water Consumption *"<<endl
+		    <<"* Please Enter Water Readings First *"<<endl;
+	}
+	else {
+		firstreading = reading;
+		while (file >> reading) {
+			lastreading = reading;
+			count++;
+		}
+		consumption = lastreading - firstreading;
+		cout<<"==== Total Readings: "<<count<<" ===="<<endl;
+		cout<<"==== Total Water Consumption: "<<consumption<<" Liters ===="<<endl;
+		if (count > 1) {
+			average = (double)consumption / (count - 1);
+			cout<<"==== Average Consumption: "<<average<<" Liters/Interval ===="<<"\n"<<endl;
+		}
+		else
+		cout<<"* Not enough readings to calculate average *"<<endl;
+	}
+}
 int main() {
 	int c;
 	do {
@@ -124,4 +152,3 @@ int main() {
 	        waterconsumption();
 	    } while (c != 4);
 	    return 0;
-	}
