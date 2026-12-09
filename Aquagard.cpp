@@ -77,6 +77,30 @@ void waterreadings() {
 	file2<<reading[i]<<endl;
 	file2.close();
 }
+void viewreadings() {
+	cout<<"\n**************************************************"<<endl;
+	cout<<"      ***** Viewing Readings And Dates *****        "<<endl;
+	cout<<"**************************************************\n"<<endl;
+	string reading;
+	// file open
+	ifstream file("D:\\Aquagard Project\\Readings.txt");
+	// check file falied to open or data reading falied from file
+	if (!file || !getline(file, reading)) {
+		cout<<"\nNo Water Readings Available"<<endl;
+		cout<<"First Add Water Readings"<<endl;
+	}
+	// Reading data from file 
+	else {
+		cout<<"* Water Readings And Dates *\n"<<endl;
+		cout<<reading<<endl;
+		// using getline function for reading charaters with space
+		while (getline(file, reading)) {
+			cout<<reading<<endl;
+		}
+	}
+	cout<<endl;
+	file.close();
+}
 int main() {
 	int c;
 	do {
