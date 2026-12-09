@@ -9,6 +9,7 @@ void waterreadings() {
 	cout<<"\n***************************************"<<endl;
 	cout<<"      ***** Adding readings *****        "<<endl;
 	cout<<"***************************************\n"<<endl;
+	// validate readings limit (1-10)
 	// * validate readings limit (1-10) *
 	do { 
 		cout<<"Enter Readings Limit from (1 - 10): ";
@@ -23,8 +24,59 @@ void waterreadings() {
     if (date.length() != 10 || (date[2] != '/' && date[2] != '-') || (date[5] != '/' && date[5] != '-'))
     cout<<"\n* Invalid Date Format Please Try Again *"<<endl;
 } while (date.length() != 10 || (date[2] != '/' && date[2] != '-') || (date[5] != '/' && date[5] != '-'));
+	cout<<"\nEnter Water Readings * in liters * :\n"<<endl;
+	// Store readings in array
+    double reading[10], lastreading, read;
+    ifstream fil("D:\\Aquagard Project\\Only Readings.txt");
+    if (fil.is_open() && fil >> read) {
+    	lastreading = read;
+    	while (fil >> read) {
+    		lastreading = read;
+		}
+		for (int i = 0; i < limit; i++) {
+			do {
+				cout<<"Reading "<<i + 1<<": ";
+		        cin>>reading[i];
+		        if (reading[i] < lastreading)
+		        cout<<"\n* Invalid! Please Enter greater or equal reading because your previous reading is "<<lastreading<<" *\n"<<endl;
+		        else
+		        lastreading = reading[i];
+			} while (reading[i] < lastreading);
+		}
+	}
+	else {
+		int temp = 0;
+		for (int i = 0; i < limit; i++) {
+			do {
+				cout<<"Reading "<<i + 1<<": ";
+		        cin>>reading[i];
+		        if (reading[i] < temp)
+		        cout<<"\n* Invalid! Please Enter greater reading than previous because water reading increases not dreaseses *\n"<<endl;
+		        else
+		        temp = reading[i];
+			} while (reading[i] < temp);
+		}
+	}
+    // create and open file
+	ofstream file("D:\\Aquagard Project\\Readings.txt", ios::app);
+	// check file is open or not
+	if (!file) {
+		cout<<"File does not open"<<endl;
+		return;
+	}
+	// save readings in file
+	file<<"Date: "<<date<<endl;
+	file<<"Number of  Readings: "<<limit<<endl;
+	for (int i = 0; i < limit; i++)
+	file<<"Reading "<<i + 1<<": "<<reading[i]<<endl;
+	file<<"* ---------------- *"<<endl;
+	file.close();
+	cout<<"\n* Readings Saved Successfully *\n"<<endl;
+	ofstream file2("D:\\Aquagard Project\\Only Readings.txt", ios::app);
+	for (int i = 0; i < limit; i++)
+	file2<<reading[i]<<endl;
+	file2.close();
 }
-
 int main() {
 	int c;
 	do {
@@ -48,4 +100,4 @@ int main() {
 	        waterconsumption();
 	    } while (c != 4);
 	    return 0;
-}
+	}
