@@ -118,6 +118,10 @@ void waterconsumption() {
 			lastreading = reading;
 			count++;
 		}
+		if (count == 1) {
+		cout<<"* Sorry! at least two readings are required for water consmption but there is only one reading *\n"<<endl;
+		return;
+	}
 		consumption = lastreading - firstreading;
 		cout<<"==== Total Readings: "<<count<<" ===="<<endl;
 		cout<<"==== Total Water Consumption: "<<consumption<<" Liters ===="<<endl;
@@ -127,6 +131,67 @@ void waterconsumption() {
 		}
 		else
 		cout<<"* Not enough readings to calculate average *"<<endl;
+	}
+}
+int cont;
+void detectUnusualUsage() {
+	int waterlimit, read, read1, read2, consumption, count = 0;
+	cont = 0;
+	cout<<"\n**************************************************"<<endl;
+	cout<<"    ***** Detecting Unusual Water Usage *****        "<<endl;
+	cout<<"**************************************************\n"<<endl;
+	do {
+	cout<<"Enter Your Daily Water Usage limit: ";
+	cin>>waterlimit;
+	if (waterlimit <= 0)
+	cout<<"* Invalid! Water Limit *"<<endl;
+} while (waterlimit <= 0);
+	ifstream file("D:\\Aquagard Project\\Only Readings.txt");
+	if (!file || !(file >> read)) {
+	cout<<"\n* There is no Readings Available for Detecting Unusual Water Usage *"<<endl;
+	cout<<"* Enter Readings First Then Dectect Unususal water Usage *\n"<<endl;
+}
+	else {
+		read1 = read;
+		while (file >> read) {
+			count++;
+			read2 = read;
+			consumption = read2 - read1;
+			read1 = read2;
+			if (consumption > waterlimit) {
+				cout<<"\n***********************************************************\n"<<endl
+				    <<"     ****** ! AQUAGARD - WATER USAGE ALERT ! ****** Warning\n"<<endl
+				    <<"***********************************************************"<<endl
+				    <<"                ! Unusual Usage Detected !                 \n"<<endl
+				    <<"         Your water consumption has exceeded your          "<<endl
+				    <<"                 daily water usage limit                   \n"<<endl
+				    <<"        Actual consumption             Daily limit         "<<endl
+				    <<"               "<<consumption<<" L                        "<<waterlimit<<" L      \n"<<endl;
+				    int exceede = consumption - waterlimit;
+				cout<<"          You exceeded your limit by "<<exceede<<" liters     \n"<<endl;
+			    cout<<"       RECOMMENDATION : Check your water usage for         "<<endl
+			        <<"       possible leakage or unnecessary consumption         \n"<<endl
+			        <<"       ============================================          "<<endl
+			        <<"            Aquagard - Save Water - Save life                "<<endl
+			        <<"       ============================================          "<<endl;
+			        cont++;
+			}
+			else {
+				cout<<"\n***********************************************************\n"<<endl
+				    <<"       ****** AQUAGARD - WATER USAGE Report ****** NORMAL  \n"<<endl
+				    <<"***********************************************************"<<endl
+				    <<"                 * Normal Water Usage *                   \n"<<endl
+				    <<"          Your water consumption is within your            "<<endl
+				    <<"                 daily water usage limit                   \n"<<endl
+				    <<"            * Actual consumption : "<<consumption<<" L        "<<endl
+				    <<"            * Daily Usage Limit : "<<waterlimit<<" L          \n"<<endl
+				    <<"          =====================================            "<<endl
+				    <<"                  * Keep Saving Water *                    "<<endl
+				    <<"          =====================================            "<<endl;
+			}
+		}
+		if (count == 0)
+		cout<<"\n* Sorry! At Least Two Readings are required for consumption but there is only one reading we have *\n"<<endl;
 	}
 }
 int main() {
@@ -152,3 +217,4 @@ int main() {
 	        waterconsumption();
 	    } while (c != 4);
 	    return 0;
+	}
