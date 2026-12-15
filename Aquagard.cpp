@@ -10,7 +10,6 @@ void waterreadings() {
 	cout<<"      ***** Adding readings *****        "<<endl;
 	cout<<"***************************************\n"<<endl;
 	// validate readings limit (1-10)
-	// * validate readings limit (1-10) *
 	do { 
 		cout<<"Enter Readings Limit from (1 - 10): ";
 	    cin>>limit;
@@ -58,7 +57,7 @@ void waterreadings() {
 		}
 	}
     // create and open file
-	ofstream file("D:\\Aquagard Project\\Readings.txt", ios::app);
+	ofstream file("D:\\Aquagard Project\\Readings and Dates.txt", ios::app);
 	// check file is open or not
 	if (!file) {
 		cout<<"File does not open"<<endl;
@@ -83,7 +82,7 @@ void viewreadings() {
 	cout<<"**************************************************\n"<<endl;
 	string reading;
 	// file open
-	ifstream file("D:\\Aquagard Project\\Readings.txt");
+	ifstream file("D:\\Aquagard Project\\Readings and Dates.txt");
 	// check file falied to open or data reading falied from file
 	if (!file || !getline(file, reading)) {
 		cout<<"\nNo Water Readings Available"<<endl;
@@ -118,6 +117,10 @@ void waterconsumption() {
 			lastreading = reading;
 			count++;
 		}
+		if (count == 1) {
+		cout<<"* Sorry! at least two readings are required for water consmption but there is only one reading *\n"<<endl;
+		return;
+	}
 		consumption = lastreading - firstreading;
 		cout<<"==== Total Readings: "<<count<<" ===="<<endl;
 		cout<<"==== Total Water Consumption: "<<consumption<<" Liters ===="<<endl;
@@ -129,26 +132,172 @@ void waterconsumption() {
 		cout<<"* Not enough readings to calculate average *"<<endl;
 	}
 }
-int main() {
-	int c;
+int cont;
+void detectUnusualUsage() {
+	int waterlimit, read, read1, read2, consumption, count = 0;
+	cont = 0;
+	cout<<"\n**************************************************"<<endl;
+	cout<<"    ***** Detecting Unusual Water Usage *****        "<<endl;
+	cout<<"**************************************************\n"<<endl;
 	do {
-		cout<<"**********************************************************************\n"<<endl
+	cout<<"Enter Your Daily Water Usage limit: ";
+	cin>>waterlimit;
+	if (waterlimit <= 0)
+	cout<<"* Invalid! Water Limit *"<<endl;
+} while (waterlimit <= 0);
+	ifstream file("D:\\Aquagard Project\\Only Readings.txt");
+	if (!file || !(file >> read)) {
+	cout<<"\n* There is no Readings Available for Detecting Unusual Water Usage *"<<endl;
+	cout<<"* Enter Readings First Then Dectect Unususal water Usage *\n"<<endl;
+}
+	else {
+		read1 = read;
+		while (file >> read) {
+			count++;
+			read2 = read;
+			consumption = read2 - read1;
+			read1 = read2;
+			if (consumption > waterlimit) {
+				cout<<"\n***********************************************************\n"<<endl
+				    <<"     ****** ! AQUAGARD - WATER USAGE ALERT ! ****** Warning\n"<<endl
+				    <<"***********************************************************"<<endl
+				    <<"                ! Unusual Usage Detected !                 \n"<<endl
+				    <<"         Your water consumption has exceeded your          "<<endl
+				    <<"                 daily water usage limit                   \n"<<endl
+				    <<"        Actual consumption             Daily limit         "<<endl
+				    <<"               "<<consumption<<" L                        "<<waterlimit<<" L      \n"<<endl;
+				    int exceede = consumption - waterlimit;
+				cout<<"          You exceeded your limit by "<<exceede<<" liters     \n"<<endl;
+			    cout<<"       RECOMMENDATION : Check your water usage for         "<<endl
+			        <<"       possible leakage or unnecessary consumption         \n"<<endl
+			        <<"       ============================================          "<<endl
+			        <<"            Aquagard - Save Water - Save life                "<<endl
+			        <<"       ============================================          "<<endl;
+			        cont++;
+			}
+			else {
+				cout<<"\n***********************************************************\n"<<endl
+				    <<"       ****** AQUAGARD - WATER USAGE Report ****** NORMAL  \n"<<endl
+				    <<"***********************************************************"<<endl
+				    <<"                 * Normal Water Usage *                   \n"<<endl
+				    <<"          Your water consumption is within your            "<<endl
+				    <<"                 daily water usage limit                   \n"<<endl
+				    <<"            * Actual consumption : "<<consumption<<" L        "<<endl
+				    <<"            * Daily Usage Limit : "<<waterlimit<<" L          \n"<<endl
+				    <<"          =====================================            "<<endl
+				    <<"                  * Keep Saving Water *                    "<<endl
+				    <<"          =====================================            "<<endl;
+			}
+		}
+		if (count == 0)
+		cout<<"\n* Sorry! At Least Two Readings are required for consumption but there is only one reading we have *\n"<<endl;
+	}
+}
+void summaryreport() {
+	int count = 0, read, temp1, temp2;
+	ifstream file("D:\\Aquagard Project\\Only Readings.txt");
+	if (!file || !(file >> read)) {
+		cout<<"\n* No Water Records Available"<<endl;
+		cout<<"          First Add Water Readings "<<endl;
+		cout<<"                 Then View Your Summary Report *\n"<<endl;
+		return;
+	}
+	else {
+		count++;
+		temp1 = read;
+		while (file >> read) {
+			temp2 = read;
+			count++;
+		}
+		if (count == 1) {
+		cout<<"\n*****************************************************\n"<<endl;
+		cout<<"*               ***** AQUADARD *****                *"<<endl;
+		cout<<"*      ***** WATER USAGE SUMMARY REPORT *****       *"<<endl;
+		cout<<"*  ***** COMPLETE WATER CONSUMPTION OVERVIEW *****  *\n"<<endl;
+		cout<<"*****************************************************\n"<<endl;
+		cout<<"* Total Comsumption             Average Consumption *"<<endl;
+		cout<<"*        None                           None        *"<<endl;
+		cout<<"\n*           Is Unususal Water Usage Detect          *"<<endl;
+		if (cont >= 1)
+		cout<<"*                       * Yes *                     *"<<endl;
+		else
+		cout<<"*                       * No *                      *"<<endl;
+		cout<<"* Details                                    Values *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* Total Readings"<<"                               "<<count<<"    *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* First Reading"<<"                                "<<temp1<<"   *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* Last Reading"<<"                                 "<<temp1<<"   *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"*              Save Water - Save life               *"<<endl;
+		cout<<"*****************************************************\n"<<endl;
+		}
+		else {
+			int consumption; 
+			double average;
+			consumption = temp2 - temp1;
+			average = (double) consumption / (count - 1);
+		cout<<"\n*****************************************************\n"<<endl;
+		cout<<"*               ***** AQUADARD *****                *"<<endl;
+		cout<<"*      ***** WATER USAGE SUMMARY REPORT *****       *"<<endl;
+		cout<<"*  ***** COMPLETE WATER CONSUMPTION OVERVIEW *****  *\n"<<endl;
+		cout<<"*****************************************************\n"<<endl;
+		cout<<"* Total Comsumption             Average Consumption *"<<endl;
+		cout<<"*       "<<consumption<<" L                           "<<average<<" L         *"<<endl;
+		cout<<"\n*           Is Unususal Water Usage Detect          *"<<endl;
+		if (cont >= 1)
+		cout<<"*                       * Yes *                     *"<<endl;
+		else
+		cout<<"*                       * No *                      *"<<endl;
+		cout<<"* Details                                    Values *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* Total Readings"<<"                               "<<count<<"    *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* First Reading"<<"                                "<<temp1<<"   *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* Last Reading"<<"                                 "<<temp2<<"   *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"*              Save Water - Save life               *"<<endl;
+		cout<<"*****************************************************\n"<<endl;
+	}
+}
+}
+
+int main() {
+	int choice;
+	do {
+	cout<<"**********************************************************************\n"<<endl
 	    <<"                         **** AQUAGUARD ****                          \n"<<endl
 	    <<"                **** WATER USAGE & LEAK ANALYZER ****                 \n"<<endl
 	    <<"**********************************************************************\n"<<endl;
 	    cout<<"1): * Add New Water Readings * "<<endl
 	        <<"2): * View All Readings And Dates * "<<endl
 	        <<"3): * Analyze Water Consumption * "<<endl
-	        <<"4): * Detect Unusual Usage * "<<endl
+	        <<"4): * Detect Unusual water Usage * "<<endl
 	        <<"5): * View Summary Report * "<<endl
-	        <<"6): * Exit * \n"<<endl;
+	        <<"6): * Delete All Records *"<<endl
+	        <<"7): * Exit * \n"<<endl;
 	        cout<<"Enter choice: ";
-	        cin>>c;
-	        if (c == 1)
+	        cin>>choice;
+	        if (choice == 1)
 	        waterreadings();
-	        else if (c == 2)
+	        else if (choice == 2)
 	        viewreadings();
-	        else if (c == 3)
+	        else if (choice == 3)
 	        waterconsumption();
-	    } while (c != 4);
+	        else if (choice == 4)
+	        detectUnusualUsage();
+	        else if (choice == 5)
+	        summaryreport();
+	        else if (choice == 6)
+	        deleterecords();
+	        else if (choice == 7)
+	        exit();
+	        else
+	        cout<<"\n* ===== Invalid! Choice Please Try Again ===== *\n"<<endl;
+	    } while (choice != 7 || choice2 != 1);
+	    cin.ignore();
+	    cin.get();
 	    return 0;
+	}

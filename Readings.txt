@@ -6,3 +6,10 @@ Reading 3: 70
 Reading 4: 87
 Reading 5: 89
 * ---------------- *
+Date: 12/12/2002
+Number of  Readings: 4
+Reading 1: 90
+Reading 2: 91
+Reading 3: 92
+Reading 4: 93
+* ---------------- *
