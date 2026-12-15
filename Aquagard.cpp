@@ -10,7 +10,6 @@ void waterreadings() {
 	cout<<"      ***** Adding readings *****        "<<endl;
 	cout<<"***************************************\n"<<endl;
 	// validate readings limit (1-10)
-	// * validate readings limit (1-10) *
 	do { 
 		cout<<"Enter Readings Limit from (1 - 10): ";
 	    cin>>limit;
@@ -58,7 +57,7 @@ void waterreadings() {
 		}
 	}
     // create and open file
-	ofstream file("D:\\Aquagard Project\\Readings.txt", ios::app);
+	ofstream file("D:\\Aquagard Project\\Readings and Dates.txt", ios::app);
 	// check file is open or not
 	if (!file) {
 		cout<<"File does not open"<<endl;
@@ -83,7 +82,7 @@ void viewreadings() {
 	cout<<"**************************************************\n"<<endl;
 	string reading;
 	// file open
-	ifstream file("D:\\Aquagard Project\\Readings.txt");
+	ifstream file("D:\\Aquagard Project\\Readings and Dates.txt");
 	// check file falied to open or data reading falied from file
 	if (!file || !getline(file, reading)) {
 		cout<<"\nNo Water Readings Available"<<endl;
@@ -194,27 +193,158 @@ void detectUnusualUsage() {
 		cout<<"\n* Sorry! At Least Two Readings are required for consumption but there is only one reading we have *\n"<<endl;
 	}
 }
-int main() {
-	int c;
+void summaryreport() {
+	int count = 0, read, temp1, temp2;
+	ifstream file("D:\\Aquagard Project\\Only Readings.txt");
+	if (!file || !(file >> read)) {
+		cout<<"\n* No Water Records Available"<<endl;
+		cout<<"          First Add Water Readings "<<endl;
+		cout<<"                 Then View Your Summary Report *\n"<<endl;
+		return;
+	}
+	else {
+		count++;
+		temp1 = read;
+		while (file >> read) {
+			temp2 = read;
+			count++;
+		}
+		if (count == 1) {
+		cout<<"\n*****************************************************\n"<<endl;
+		cout<<"*               ***** AQUADARD *****                *"<<endl;
+		cout<<"*      ***** WATER USAGE SUMMARY REPORT *****       *"<<endl;
+		cout<<"*  ***** COMPLETE WATER CONSUMPTION OVERVIEW *****  *\n"<<endl;
+		cout<<"*****************************************************\n"<<endl;
+		cout<<"* Total Comsumption             Average Consumption *"<<endl;
+		cout<<"*        None                           None        *"<<endl;
+		cout<<"\n*           Is Unususal Water Usage Detect          *"<<endl;
+		if (cont >= 1)
+		cout<<"*                       * Yes *                     *"<<endl;
+		else
+		cout<<"*                       * No *                      *"<<endl;
+		cout<<"* Details                                    Values *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* Total Readings"<<"                               "<<count<<"    *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* First Reading"<<"                                "<<temp1<<"   *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* Last Reading"<<"                                 "<<temp1<<"   *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"*              Save Water - Save life               *"<<endl;
+		cout<<"*****************************************************\n"<<endl;
+		}
+		else {
+			int consumption; 
+			double average;
+			consumption = temp2 - temp1;
+			average = (double) consumption / (count - 1);
+		cout<<"\n*****************************************************\n"<<endl;
+		cout<<"*               ***** AQUADARD *****                *"<<endl;
+		cout<<"*      ***** WATER USAGE SUMMARY REPORT *****       *"<<endl;
+		cout<<"*  ***** COMPLETE WATER CONSUMPTION OVERVIEW *****  *\n"<<endl;
+		cout<<"*****************************************************\n"<<endl;
+		cout<<"* Total Comsumption             Average Consumption *"<<endl;
+		cout<<"*       "<<consumption<<" L                           "<<average<<" L         *"<<endl;
+		cout<<"\n*           Is Unususal Water Usage Detect          *"<<endl;
+		if (cont >= 1)
+		cout<<"*                       * Yes *                     *"<<endl;
+		else
+		cout<<"*                       * No *                      *"<<endl;
+		cout<<"* Details                                    Values *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* Total Readings"<<"                               "<<count<<"    *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* First Reading"<<"                                "<<temp1<<"   *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"* Last Reading"<<"                                 "<<temp2<<"   *"<<endl;
+		cout<<"*---------------------------------------------------*"<<endl;
+		cout<<"*              Save Water - Save life               *"<<endl;
+		cout<<"*****************************************************\n"<<endl;
+	}
+}
+}
+void deleterecords() {
+	cout<<"\n****************************************"<<endl;
+	cout<<"       ***** Deleting Records *****       "<<endl;
+	cout<<"****************************************\n"<<endl;
+	int choice;
+	string read;
 	do {
-		cout<<"**********************************************************************\n"<<endl
+		cout<<"* Are you sure you want to delete all records? *\n"<<endl;
+		cout<<"1): * Yes, Delete records *"<<endl;
+		cout<<"2): * No, Go Back *\n"<<endl;
+	cout<<"Enter choice: ";
+	cin>>choice;
+if (choice == 1) {
+	ifstream file("D:\\Aquagard Project\\Only Readings.txt");
+	if (!file || !getline(file,read)) 
+	cout<<"\n* ===== No records are available for deleting ===== *\n"<<endl;
+	else {
+		file.close();
+		ofstream file("D:\\Aquagard Project\\Only Readings.txt", ios::trunc);
+		file.close();
+		ofstream fil("D:\\Aquagard Project\\Readings and Dates.txt", ios::trunc);
+		fil.close();
+		cout<<"\n* ===== Records Deleted Successfully ===== *\n"<<endl;
+	}
+}
+else if (choice == 2)
+cout<<"\n* ===== Deletion Process Cancelled! ===== *\n"<<endl;
+else
+cout<<"\n* ===== Invalid! Choice Please Try Again ===== *\n"<<endl;
+} while (choice < 1 || choice > 2);
+}
+int choice2;
+void exit() {
+	cout<<"\n*******************************"<<endl;
+	cout<<"      ***** Exiting *****        "<<endl;
+	cout<<"*******************************\n"<<endl;
+	cout<<"* Are you sure you want to exit *\n"<<endl;
+	cout<<"1): * Yes, Exit *"<<endl;
+	cout<<"2): * No, Go Back *\n"<<endl;
+	do {
+		cout<<"Enter Choice: ";
+		cin>>choice2;
+	} while (choice2 < 1 || choice2 > 2);
+	if (choice2 == 1)
+	cout<<"\n* Exiting....... *"<<endl;
+	else
+	cout<<"\n* ===== Exit Decision Cancelled ===== *\n"<<endl;
+}
+int main() {
+	int choice;
+	do {
+	cout<<"**********************************************************************\n"<<endl
 	    <<"                         **** AQUAGUARD ****                          \n"<<endl
 	    <<"                **** WATER USAGE & LEAK ANALYZER ****                 \n"<<endl
 	    <<"**********************************************************************\n"<<endl;
 	    cout<<"1): * Add New Water Readings * "<<endl
 	        <<"2): * View All Readings And Dates * "<<endl
 	        <<"3): * Analyze Water Consumption * "<<endl
-	        <<"4): * Detect Unusual Usage * "<<endl
+	        <<"4): * Detect Unusual water Usage * "<<endl
 	        <<"5): * View Summary Report * "<<endl
-	        <<"6): * Exit * \n"<<endl;
+	        <<"6): * Delete All Records *"<<endl
+	        <<"7): * Exit * \n"<<endl;
 	        cout<<"Enter choice: ";
-	        cin>>c;
-	        if (c == 1)
+	        cin>>choice;
+	        if (choice == 1)
 	        waterreadings();
-	        else if (c == 2)
+	        else if (choice == 2)
 	        viewreadings();
-	        else if (c == 3)
+	        else if (choice == 3)
 	        waterconsumption();
-	    } while (c != 4);
+	        else if (choice == 4)
+	        detectUnusualUsage();
+	        else if (choice == 5)
+	        summaryreport();
+	        else if (choice == 6)
+	        deleterecords();
+	        else if (choice == 7)
+	        exit();
+	        else
+	        cout<<"\n* ===== Invalid! Choice Please Try Again ===== *\n"<<endl;
+	    } while (choice != 7 || choice2 != 1);
+	    cin.ignore();
+	    cin.get();
 	    return 0;
 	}
